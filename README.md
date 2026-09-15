@@ -1,6 +1,8 @@
-# Static Website Clone
+# Tai Lam Portfolio
 
-This is a standalone static HTML, CSS, and JS export cloned from **https://lamhuutai.com** using [Uncage](https://github.com/Nightteye/uncage).
+Standalone static export of `lamhuutai.com`. Runtime images, videos, fonts, search indexes,
+and CMS payloads are stored in this repository, so page views do not consume Framer asset
+bandwidth.
 
 ## 📁 Exported Pages
 - [index.html](./index.html) (Source route: `/index`)
@@ -13,20 +15,39 @@ This is a standalone static HTML, CSS, and JS export cloned from **https://lamhu
 - [work/skeleton.html](./work/skeleton.html) (Source route: `/work/skeleton`)
 - [work/zoneb.html](./work/zoneb.html) (Source route: `/work/zoneb`)
 
-## 🚀 How to Run & Preview
+## Run locally
 
-### Option 1: Direct File Opening
-You can open `index.html` directly in any browser (or via VS Code "Live Server" extension).
-
-### Option 2: Local Static Server
 ```bash
 npm run preview
-# or
-npx serve .
 ```
 
-## 🌐 Deployment
-This folder is 100% static and ready to drag-and-drop to:
-- **Netlify** / **Vercel**
-- **GitHub Pages**
-- **Nginx / Apache** or S3 / Cloudflare Pages
+Open `http://localhost:3000`. Viewports below 1365 px intentionally show the desktop
+experience notice.
+
+## Validate a release
+
+```bash
+npm run optimize
+npm test
+```
+
+`npm run optimize` is safe to run repeatedly. It localizes any newly introduced Framer
+assets, preserves the static UI optimizations, and removes unreferenced duplicate files.
+The test suite checks all nine pages, clean routes, local media URLs, deployment file
+integrity, and the Vercel configuration.
+
+## Deploy with Vercel and GitHub
+
+1. Commit and push this folder to GitHub.
+2. In Vercel, select **Add New** → **Project**, then import the GitHub repository.
+3. Use these project settings:
+   - Framework preset: `Other`
+   - Production branch: `main`
+   - Build command: `npm run build`
+   - Output directory: `.`
+   - Root directory: leave empty
+4. Deploy. `vercel.json` provides clean URLs and long-lived caching for content-addressed
+   assets.
+5. In **Project Settings** → **Domains**, add `lamhuutai.com` and follow Vercel's DNS prompt.
+
+No environment variables, Framer token, database, or paid media service is required.

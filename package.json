@@ -4,6 +4,11 @@
   "private": true,
   "description": "Static HTML clone of https://lamhuutai.com",
   "scripts": {
+    "build": "npm run optimize && npm test",
+    "localize": "node scripts/localize-framer-assets.mjs",
+    "optimize": "npm run localize && npm run optimize:static && npm run optimize:assets",
+    "optimize:assets": "node scripts/prune-duplicate-assets.mjs",
+    "optimize:static": "node scripts/optimize-static.mjs",
     "preview": "npx serve .",
     "start": "npx serve .",
     "test": "node tests/source-regressions.mjs"

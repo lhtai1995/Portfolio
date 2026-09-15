@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { readFile } from "node:fs/promises"
+import { readFile, readdir, stat } from "node:fs/promises"
 
 const pages = [
   "index.html",
@@ -12,6 +12,99 @@ const pages = [
   "work/zone-b.html",
   "work/skeleton.html",
 ]
+
+const mainRuntimeName = "script_main.dibiALzl-e0086847.js"
+const primaryFontPreload =
+  '<link rel="preload" href="/assets/fonts/sh6WdegxUPLwf6maNVTPdFTJOG8-9c7aaf26.woff2" as="font" type="font/woff2" crossorigin>'
+
+const responsiveImages = {
+  "work/zoneb.html": {
+    full: [
+      "11FbL9z1e4wwa1RlqDimiGBhxM",
+      "MXmbxtZvmuD2SRRMyAs39h7tT7c",
+      "Tkhd3nbdQ7kgBgOT388CBrDl0Y",
+    ],
+    half: ["qCG3dZefe5YKyAiURMHzKIhvY"],
+    priority: "11FbL9z1e4wwa1RlqDimiGBhxM",
+  },
+  "work/whammytech.html": {
+    full: ["Q1449GH0o1Zp3IFjyFxOlwtoM", "9HAr9VaPaZdSYQVYrvZFHgQaZd0"],
+    half: [],
+    priority: "Q1449GH0o1Zp3IFjyFxOlwtoM",
+  },
+  "work/bulgogi.html": {
+    full: ["KN2J2ZavazS3FdTgLYqt1cLzYjU"],
+    half: [
+      "Juz1ZIFGJCA2B80xwJU5yRH7jw",
+      "Y6dRr2Ue1HMFV0JRJCWkaMamXxA",
+      "qWVrBBn9ZXKlxEjuJjcXGRcY4jM",
+      "cI7wnyV5TyilNOPih6olLc1Ahic",
+      "aK5JI1ANsqhgulPcVRbfPbPZw",
+    ],
+    priority: "Juz1ZIFGJCA2B80xwJU5yRH7jw",
+  },
+  "work/zone-b.html": {
+    full: ["8PA5xHKTkPEBbuarlHwBytCUTsM"],
+    half: ["5m70y0fB2rq0p0dOcwhrSLZMG8"],
+    priority: "8PA5xHKTkPEBbuarlHwBytCUTsM",
+  },
+  "work/skeleton.html": {
+    full: [
+      "lSJ69yerkToWbXVBDPEFXmOuvsw",
+      "IWrKPWzq88ifUFHAoJv1GgkjYV4",
+      "k3Jt0IkhVbu745iyUJIuSG7mAUg",
+      "0ZtF1kWrCgNyTLp98DRUHNy6Y",
+      "LQRvBx95414Mm1Fi9p6TbRJHMdQ",
+      "jUW3y21uvG2PEQuoi7G5KBjfVY",
+      "vqDNHE6XZFuooD7AF6VBsXZg",
+    ],
+    half: [],
+    priority: "lSJ69yerkToWbXVBDPEFXmOuvsw",
+  },
+}
+
+const pageLcpImages = {
+  "about.html": "LEgqmNmSsX8ffdue4mJ5Lc5ZiYI",
+  "work.html": "IZ8FtfBks3zJKn98Cn4pUou60",
+}
+
+const videoPages = [
+  "work/zoneb.html",
+  "work/whammytech.html",
+  "work/bulgogi.html",
+  "work/zone-b.html",
+]
+
+const framerRuntime = await readFile(
+  new URL("../assets/js/framer.DBYgu-m8-07c20c81.js", import.meta.url),
+  "utf8",
+)
+assert.doesNotMatch(
+  framerRuntime,
+  /new URL\(t\.src\)(?!,)/,
+  "localized CMS images must resolve root-relative URLs against the current origin",
+)
+assert.match(
+  framerRuntime,
+  /new URL\(t\.src,location\.origin\)/,
+  "localized CMS images must preserve Framer image processing with same-origin assets",
+)
+
+const imageTag = (html, asset) =>
+  html.match(new RegExp(`<img\\b[^>]*(?:src|srcset)="[^"]*${asset}[^"]*"[^>]*>`))?.[0] ?? ""
+
+async function filesBelow(directory) {
+  const directoryUrl = directory instanceof URL ? directory : new URL(directory)
+  const entries = await readdir(directoryUrl, { withFileTypes: true })
+  return (
+    await Promise.all(
+      entries.map(async (entry) => {
+        const path = new URL(`${entry.name}${entry.isDirectory() ? "/" : ""}`, directoryUrl)
+        return entry.isDirectory() ? filesBelow(path) : [path]
+      }),
+    )
+  ).flat()
+}
 
 for (const page of pages) {
   const html = await readFile(new URL(`../${page}`, import.meta.url), "utf8")
@@ -28,10 +121,88 @@ for (const page of pages) {
     /scrollTo\(0,\s*0\)/,
     `${page}: initial navigation must be forced to the top`,
   )
+  assert.ok(html.includes(mainRuntimeName), `${page}: must reference the content-hashed main runtime`)
+  assert.doesNotMatch(
+    html,
+    /https:\/\/framerusercontent\.com/,
+    `${page}: deployable markup must not load resources from Framer CDN`,
+  )
+  assert.doesNotMatch(
+    html,
+    /<link href="https:\/\/fonts\.gstatic\.com" rel="preconnect"/,
+    `${page}: must not preconnect to unused Google Fonts`,
+  )
+  assert.equal(
+    html.split(primaryFontPreload).length - 1,
+    1,
+    `${page}: primary above-the-fold font must be preloaded exactly once`,
+  )
+  assert.doesNotMatch(
+    html,
+    /href="\.\.?\/[^"?#]*\.html(?:["#?])/,
+    `${page}: internal links must use clean URLs`,
+  )
+  assert.match(
+    html,
+    /<style id="desktop-experience-guard">[\s\S]*@media \(max-width:1364px\)/,
+    `${page}: screens below 1365px must use the desktop experience guard`,
+  )
+  assert.match(
+    html,
+    /<main id="desktop-experience-notice"[^>]*><p>For the best experience…<\/p><\/main>/,
+    `${page}: missing the small-screen viewing notice`,
+  )
+
+  const imageRules = responsiveImages[page]
+  if (imageRules) {
+    for (const asset of imageRules.full) {
+      assert.match(
+        imageTag(html, asset),
+        /sizes="\(min-width: 1440px\) calc\(100vw - 596px\), \(max-width: 1439\.98px\) 100vw"/,
+        `${page}: ${asset} must declare its full-column rendered width`,
+      )
+    }
+    for (const asset of imageRules.half) {
+      assert.match(
+        imageTag(html, asset),
+        /sizes="\(min-width: 1440px\) calc\(\(100vw - 620px\) \/ 2\), \(max-width: 1439\.98px\) 100vw"/,
+        `${page}: ${asset} must declare its half-column rendered width`,
+      )
+    }
+    assert.match(
+      imageTag(html, imageRules.priority),
+      /fetchpriority="high"/,
+      `${page}: above-the-fold project image must receive high fetch priority`,
+    )
+  }
+
+  if (pageLcpImages[page]) {
+    assert.match(
+      imageTag(html, pageLcpImages[page]),
+      /fetchpriority="high"/,
+      `${page}: LCP image must receive high fetch priority`,
+    )
+  }
+}
+
+for (const page of videoPages) {
+  const html = await readFile(new URL(`../${page}`, import.meta.url), "utf8")
+  const videoUrls = [...html.matchAll(/<video\b[^>]*\bsrc="([^"]+\.mp4)"/g)].map(
+    ([, url]) => url,
+  )
+
+  assert.ok(videoUrls.length > 0, `${page}: expected direct-load video sources`)
+  for (const videoUrl of videoUrls) {
+    assert.match(
+      videoUrl,
+      /^(?:\.\.\/|\.\/|\/)assets\/videos\/[^/]+\.mp4$/,
+      `${page}: direct-load video must use a local asset`,
+    )
+  }
 }
 
 const mainRuntime = await readFile(
-  new URL("../assets/js/script_main.dibiALzl-4275db52.js", import.meta.url),
+  new URL(`../assets/js/${mainRuntimeName}`, import.meta.url),
   "utf8",
 )
 
@@ -46,5 +217,68 @@ assert.match(
   /framer-1p29m21-container/,
   "Home transition snapshot must be reset before hydration",
 )
+
+const vercelConfig = JSON.parse(
+  await readFile(new URL("../vercel.json", import.meta.url), "utf8"),
+)
+assert.equal(vercelConfig.cleanUrls, true, "Vercel must serve extensionless HTML routes")
+assert.equal(vercelConfig.trailingSlash, false, "Vercel routes must use one canonical URL")
+assert.ok(
+  vercelConfig.headers?.some(
+    (rule) =>
+      rule.source === "/assets/(.*)" &&
+      rule.headers?.some(
+        (header) =>
+          header.key === "Cache-Control" &&
+          header.value === "public, max-age=31536000, immutable",
+      ),
+  ),
+  "Vercel must cache content-hashed assets immutably",
+)
+
+for (const legacyConfig of ["_headers", "_redirects"]) {
+  const contents = await readFile(new URL(`../${legacyConfig}`, import.meta.url), "utf8").catch(
+    (error) => {
+      if (error.code === "ENOENT") return null
+      throw error
+    },
+  )
+  assert.equal(contents, null, `${legacyConfig}: Cloudflare-only config must not ship to Vercel`)
+}
+
+const packageConfig = JSON.parse(
+  await readFile(new URL("../package.json", import.meta.url), "utf8"),
+)
+assert.equal(
+  packageConfig.scripts?.build,
+  "npm run optimize && npm test",
+  "Vercel must have one reproducible release build command",
+)
+
+const readme = await readFile(new URL("../README.md", import.meta.url), "utf8")
+assert.match(readme, /Deploy with Vercel and GitHub/, "README must document the chosen host")
+assert.doesNotMatch(readme, /Cloudflare/i, "README must not retain the rejected Cloudflare flow")
+
+const deployableAssets = await filesBelow(new URL("../assets/", import.meta.url))
+assert.ok(
+  deployableAssets.length <= 15_000,
+  `Vercel supports at most 15,000 uploaded source files; found ${deployableAssets.length}`,
+)
+
+const assetMap = JSON.parse(await readFile(new URL("../asset-map.json", import.meta.url), "utf8"))
+for (const [sourceUrl, localPath] of Object.entries(assetMap)) {
+  assert.match(localPath, /^\/assets\//, `${sourceUrl}: asset map target must be local`)
+  await stat(new URL(`..${localPath.split(/[?#]/, 1)[0]}`, import.meta.url)).catch(() => {
+    assert.fail(`${sourceUrl}: missing localized asset ${localPath}`)
+  })
+}
+
+for (const file of deployableAssets) {
+  const fileSize = (await stat(file)).size
+  assert.ok(
+    fileSize < 100 * 1024 * 1024,
+    `${file.pathname}: ${(fileSize / 1024 / 1024).toFixed(2)} MiB exceeds GitHub's single-file limit`,
+  )
+}
 
 console.log(`Verified ${pages.length} static pages`)
