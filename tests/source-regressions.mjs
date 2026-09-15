@@ -68,6 +68,13 @@ const pageLcpImages = {
   "work.html": "IZ8FtfBks3zJKn98Cn4pUou60",
 }
 
+const criticalImageAssets = {
+  ...pageLcpImages,
+  ...Object.fromEntries(
+    Object.entries(responsiveImages).map(([page, rules]) => [page, rules.priority]),
+  ),
+}
+
 const videoPages = [
   "work/zoneb.html",
   "work/whammytech.html",
@@ -132,10 +139,35 @@ for (const page of pages) {
     /<link href="https:\/\/fonts\.gstatic\.com" rel="preconnect"/,
     `${page}: must not preconnect to unused Google Fonts`,
   )
+  assert.doesNotMatch(
+    html,
+    /<script[^>]+src="\/assets\/js\/local-cms-router\.js"/,
+    `${page}: local CMS bootstrap must not block rendering on a network request`,
+  )
+  assert.match(
+    html,
+    /<script id="local-cms-router">[\s\S]+<\/script>/,
+    `${page}: local CMS bootstrap must execute inline before hydration`,
+  )
+  assert.doesNotMatch(
+    html,
+    /assets\/js\/(?:js-5c7dc0cf|script-81ba3be1)\.js/,
+    `${page}: unused Google and Framer analytics must not load`,
+  )
+  assert.doesNotMatch(
+    html,
+    /id="__framer-badge-container"/,
+    `${page}: hidden Framer badge markup must not ship`,
+  )
   assert.equal(
     html.split(primaryFontPreload).length - 1,
     1,
     `${page}: primary above-the-fold font must be preloaded exactly once`,
+  )
+  assert.match(
+    html,
+    /@font-face \{ font-family: "Fuzzy Bubbles";[^}]*font-display: swap[^}]*\}/,
+    `${page}: decorative text must not stay invisible while its font loads`,
   )
   assert.doesNotMatch(
     html,
@@ -183,6 +215,17 @@ for (const page of pages) {
       `${page}: LCP image must receive high fetch priority`,
     )
   }
+
+  if (criticalImageAssets[page]) {
+    const preloadTag =
+      html.match(/<link\b[^>]*data-local-lcp-preload[^>]*>/)?.[0] ?? ""
+    assert.match(preloadTag, /rel="preload"/, `${page}: LCP image preload must be enabled`)
+    assert.match(preloadTag, /as="image"/, `${page}: LCP preload must target an image`)
+    assert.ok(
+      preloadTag.includes(criticalImageAssets[page]),
+      `${page}: LCP preload must target the above-the-fold image`,
+    )
+  }
 }
 
 for (const page of videoPages) {
@@ -216,6 +259,11 @@ assert.match(
   mainRuntime,
   /framer-1p29m21-container/,
   "Home transition snapshot must be reset before hydration",
+)
+assert.doesNotMatch(
+  mainRuntime,
+  /PX9hIOIVM|__framer-badge-container/,
+  "Framer badge code must not be imported at runtime",
 )
 
 const vercelConfig = JSON.parse(

@@ -15,7 +15,11 @@ const pages = [
 const oldRuntimeName = "script_main.dibiALzl-4275db52.js"
 const newRuntimeName = "script_main.dibiALzl-e0086847.js"
 const framerPreconnect = '<link href="https://framerusercontent.com" rel="preconnect" crossorigin="">'
-const localCmsRouterScript = '<script src="/assets/js/local-cms-router.js"></script>'
+const externalCmsRouterScript = '<script src="/assets/js/local-cms-router.js"></script>'
+const localCmsRouterSource = (
+  await readFile(new URL("../assets/js/local-cms-router.js", import.meta.url), "utf8")
+).trim()
+const inlineCmsRouterScript = `<script id="local-cms-router">${localCmsRouterSource}</script>`
 const primaryFontPreload =
   '<link rel="preload" href="/assets/fonts/sh6WdegxUPLwf6maNVTPdFTJOG8-9c7aaf26.woff2" as="font" type="font/woff2" crossorigin>'
 const desktopGuardStyle = `<style id="desktop-experience-guard">#desktop-experience-notice{display:none}@media (max-width:1364px){html,body{min-height:100%;margin:0;background:#ffffeb}body>:not(#desktop-experience-notice){display:none!important}#desktop-experience-notice{box-sizing:border-box;display:flex;min-height:100vh;min-height:100svh;align-items:center;justify-content:center;padding:32px;color:#2c2e2a;font-family:Inter,sans-serif;font-size:20px;font-weight:500;line-height:1.4;text-align:center}}</style>`
@@ -77,6 +81,13 @@ const pageLcpImages = {
   "work.html": "IZ8FtfBks3zJKn98Cn4pUou60",
 }
 
+const criticalImageAssets = {
+  ...pageLcpImages,
+  ...Object.fromEntries(
+    Object.entries(responsiveImages).map(([page, rules]) => [page, rules.priority]),
+  ),
+}
+
 function optimizeImageTag(tag, rules) {
   const matchedWidth = rules.full.some((asset) => tag.includes(asset))
     ? fullColumn
@@ -93,6 +104,18 @@ function optimizeImageTag(tag, rules) {
   return optimized
 }
 
+function createImagePreload(html, asset) {
+  const imageTag = html.match(new RegExp(`<img\\b[^>]*${asset}[^>]*>`))?.[0]
+  const href = imageTag?.match(/\bsrc="([^"]+)"/)?.[1]
+  if (!imageTag || !href) return null
+
+  const srcset = imageTag.match(/\bsrcset="([^"]+)"/)?.[1]
+  const sizes = imageTag.match(/\bsizes="([^"]+)"/)?.[1]
+  return `<link rel="preload" as="image" href="${href}" fetchpriority="high"${
+    srcset ? ` imagesrcset="${srcset}"` : ""
+  }${sizes ? ` imagesizes="${sizes}"` : ""} data-local-lcp-preload>`
+}
+
 for (const page of pages) {
   const pageUrl = new URL(`../${page}`, import.meta.url)
   let html = await readFile(pageUrl, "utf8")
@@ -102,10 +125,28 @@ for (const page of pages) {
     "https://framerusercontent.com../assets/",
     "https://framerusercontent.com/assets/",
   )
+  html = html.replace(
+    /<script\b[^>]*\bsrc="[^"]*assets\/js\/(?:js-5c7dc0cf|script-81ba3be1)\.js"[^>]*><\/script>/g,
+    "",
+  )
+  html = html.replace(
+    /\s*<!-- Initialize gtag before head-end custom code can call it\. -->/g,
+    "",
+  )
+  html = html.replace(/<style id="approved-framer-badge-removal">[\s\S]*?<\/style>/g, "")
+  html = html.replace(
+    /<div id="__framer-badge-container">[\s\S]*?(?=<script\b)/g,
+    "",
+  )
   html = html.replaceAll(framerPreconnect, "")
   html = html.replace(
     /(?:\s*<link href="https:\/\/fonts\.gstatic\.com" rel="preconnect" crossorigin="">)+/g,
     "",
+  )
+  html = html.replace(/@font-face \{ font-family: "Fuzzy Bubbles";[^}]*\}/g, (fontFace) =>
+    fontFace.includes("font-display:")
+      ? fontFace
+      : fontFace.replace(/\s*}$/, "; font-display: swap }"),
   )
   if (!html.includes(primaryFontPreload)) {
     html = html.replace(framerPreconnect, `${framerPreconnect}\n\t${primaryFontPreload}`)
@@ -118,9 +159,9 @@ for (const page of pages) {
   if (!html.includes('id="desktop-experience-guard"')) {
     html = html.replace("</head>", `${desktopGuardStyle}</head>`)
   }
-  if (!html.includes(localCmsRouterScript)) {
-    html = html.replace("</head>", `${localCmsRouterScript}</head>`)
-  }
+  html = html.replaceAll(externalCmsRouterScript, "")
+  html = html.replace(/<script id="local-cms-router">[\s\S]*?<\/script>/g, "")
+  html = html.replace("</head>", `${inlineCmsRouterScript}</head>`)
   if (!html.includes('id="desktop-experience-notice"')) {
     html = html.replace("</body>", `${desktopGuardMarkup}</body>`)
   }
@@ -138,6 +179,13 @@ for (const page of pages) {
     })
   }
 
+  html = html.replace(/\s*<link\b[^>]*data-local-lcp-preload[^>]*>/g, "")
+  const criticalImage = criticalImageAssets[page]
+  const imagePreload = criticalImage ? createImagePreload(html, criticalImage) : null
+  if (imagePreload) {
+    html = html.replace(primaryFontPreload, `${primaryFontPreload}\n\t${imagePreload}`)
+  }
+
   html = html.replace(/^[\t ]+$/gm, "")
 
   await writeFile(pageUrl, html)
@@ -149,5 +197,11 @@ const assetMap = (await readFile(assetMapUrl, "utf8")).replaceAll(
   newRuntimeName,
 )
 await writeFile(assetMapUrl, assetMap)
+
+const mainRuntimeUrl = new URL(`../assets/js/${newRuntimeName}`, import.meta.url)
+const badgeRuntimePattern =
+  /\(function\(\)\{J&&v\(\(\)=>\{_\(document\.getElementById\(`__framer-badge-container`\)[\s\S]*?\}\)\}\)\(\)/
+const mainRuntime = (await readFile(mainRuntimeUrl, "utf8")).replace(badgeRuntimePattern, "")
+await writeFile(mainRuntimeUrl, mainRuntime)
 
 console.log(`Optimized ${pages.length} static pages`)
