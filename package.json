@@ -1,0 +1,11 @@
+{
+  "name": "lamhuutai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static HTML clone of https://lamhuutai.com",
+  "scripts": {
+    "preview": "npx serve .",
+    "start": "npx serve .",
+    "test": "node tests/source-regressions.mjs"
+  }
+}

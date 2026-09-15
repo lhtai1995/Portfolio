@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime.Dh6celcD-170550c1.js";import{N as t,l as n,s as r,w as i}from"./react.73Opg4Pm-294952bc.js";import{Y as a,l as o}from"./framer.DBYgu-m8-07c20c81.js";function s(e){return t(()=>{let e=()=>{document.body.style.overflow=`hidden`},t=()=>{document.body.style.overflow=``};e();let n=setTimeout(()=>{t()},2e3);return()=>{clearTimeout(n),t()}},[]),n(o,{size:`100%`,background:e.background,children:e.children})}var c=e((()=>{r(),i(),a()}));export{c as n,s as t};
+//# sourceMappingURL=Block_scr.BtN7J_NU.mjs.map
