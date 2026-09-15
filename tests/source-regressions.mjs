@@ -223,6 +223,11 @@ const vercelConfig = JSON.parse(
 )
 assert.equal(vercelConfig.cleanUrls, true, "Vercel must serve extensionless HTML routes")
 assert.equal(vercelConfig.trailingSlash, false, "Vercel routes must use one canonical URL")
+assert.equal(
+  vercelConfig.outputDirectory,
+  ".",
+  "Vercel must publish the static site from the repository root",
+)
 assert.ok(
   vercelConfig.headers?.some(
     (rule) =>
