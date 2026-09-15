@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import { readFile, readdir, stat } from "node:fs/promises"
+import vm from "node:vm"
 
 const pages = [
   "index.html",
@@ -184,6 +185,16 @@ for (const page of pages) {
     /<main id="desktop-experience-notice"[^>]*><p>For the best experience…<\/p><\/main>/,
     `${page}: missing the small-screen viewing notice`,
   )
+  assert.equal(
+    html.split('id="media-skeleton-style"').length - 1,
+    1,
+    `${page}: media skeleton styles must be installed exactly once`,
+  )
+  assert.equal(
+    html.split('id="media-skeleton-runtime"').length - 1,
+    1,
+    `${page}: media skeleton runtime must be installed exactly once`,
+  )
 
   const imageRules = responsiveImages[page]
   if (imageRules) {
@@ -227,6 +238,136 @@ for (const page of pages) {
     )
   }
 }
+
+const detailHtml = await readFile(new URL("../work/zoneb.html", import.meta.url), "utf8")
+const mediaSkeletonSource =
+  detailHtml.match(/<script id="media-skeleton-runtime">([\s\S]*?)<\/script>/)?.[1] ?? ""
+assert.ok(mediaSkeletonSource, "work detail pages must install the media skeleton runtime")
+
+let observerCallback
+const documentListeners = new Map()
+
+class FakeElement {
+  constructor(tagName, source = "") {
+    this.tagName = tagName
+    this.source = source
+    this.attributes = new Map()
+    this.listeners = new Map()
+    this.children = []
+  }
+
+  matches() {
+    return this.tagName === "video" ||
+      (this.tagName === "img" && !this.source.endsWith(".svg") && !this.source.startsWith("data:"))
+  }
+
+  querySelectorAll() {
+    return this.children.filter((child) => child.matches())
+  }
+
+  setAttribute(name, value) {
+    this.attributes.set(name, value)
+  }
+
+  removeAttribute(name) {
+    this.attributes.delete(name)
+  }
+
+  hasAttribute(name) {
+    return this.attributes.has(name)
+  }
+
+  addEventListener(name, callback) {
+    const callbacks = this.listeners.get(name) ?? new Set()
+    callbacks.add(callback)
+    this.listeners.set(name, callbacks)
+  }
+
+  removeEventListener(name, callback) {
+    this.listeners.get(name)?.delete(callback)
+  }
+
+  dispatch(name) {
+    for (const callback of [...(this.listeners.get(name) ?? [])]) callback()
+  }
+}
+
+class FakeImage extends FakeElement {
+  constructor(source, loaded = false) {
+    super("img", source)
+    this.complete = loaded
+    this.naturalWidth = loaded ? 100 : 0
+  }
+}
+
+class FakeVideo extends FakeElement {
+  constructor(loaded = false) {
+    super("video")
+    this.readyState = loaded ? 2 : 0
+  }
+}
+
+class FakeMutationObserver {
+  constructor(callback) {
+    observerCallback = callback
+  }
+
+  observe() {}
+}
+
+const pendingImage = new FakeImage("project-image.avif")
+const cachedImage = new FakeImage("cached-image.webp", true)
+const pendingVideo = new FakeVideo()
+const documentElement = new FakeElement("html")
+const fakeDocument = {
+  documentElement,
+  querySelectorAll: () => [pendingImage, cachedImage, pendingVideo],
+  addEventListener: (name, callback) => documentListeners.set(name, callback),
+}
+
+vm.runInNewContext(mediaSkeletonSource, {
+  document: fakeDocument,
+  Element: FakeElement,
+  HTMLImageElement: FakeImage,
+  HTMLVideoElement: FakeVideo,
+  location: { pathname: "/work/zoneb" },
+  MutationObserver: FakeMutationObserver,
+  queueMicrotask,
+})
+
+assert.ok(
+  pendingImage.hasAttribute("data-media-skeleton-pending"),
+  "an image waiting for bytes must display its skeleton",
+)
+assert.ok(
+  pendingVideo.hasAttribute("data-media-skeleton-pending"),
+  "a video waiting for its first frame must display its skeleton",
+)
+assert.equal(
+  cachedImage.hasAttribute("data-media-skeleton-pending"),
+  false,
+  "a cached image must not flash a skeleton",
+)
+
+pendingImage.dispatch("load")
+pendingVideo.dispatch("loadeddata")
+assert.equal(
+  pendingImage.hasAttribute("data-media-skeleton-pending"),
+  false,
+  "the image skeleton must disappear after load",
+)
+assert.equal(
+  pendingVideo.hasAttribute("data-media-skeleton-pending"),
+  false,
+  "the video skeleton must disappear after its first frame",
+)
+
+const spaImage = new FakeImage("next-project.avif")
+observerCallback([{ addedNodes: [spaImage] }])
+assert.ok(
+  spaImage.hasAttribute("data-media-skeleton-pending"),
+  "media inserted by client-side navigation must display its skeleton",
+)
 
 for (const page of videoPages) {
   const html = await readFile(new URL(`../${page}`, import.meta.url), "utf8")
