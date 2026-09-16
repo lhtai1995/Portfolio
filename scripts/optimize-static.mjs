@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises"
+import { readFile, readdir, writeFile } from "node:fs/promises"
 
 const pages = [
   "index.html",
@@ -14,6 +14,8 @@ const pages = [
 
 const oldRuntimeName = "script_main.dibiALzl-4275db52.js"
 const newRuntimeName = "script_main.dibiALzl-e0086847.js"
+const aboutRuntimeName =
+  "XiYD0G9KsHNZLodXeieKkywoAP9Z6XSKvwPFrKNUxOg.CM0dRMLQ-e6ce9e73.js"
 const framerPreconnect = '<link href="https://framerusercontent.com" rel="preconnect" crossorigin="">'
 const externalCmsRouterScript = '<script src="/assets/js/local-cms-router.js"></script>'
 const localCmsRouterSource = (
@@ -27,6 +29,66 @@ const desktopGuardMarkup =
   '<main id="desktop-experience-notice" aria-label="Desktop viewing notice"><p>For the best experience…</p></main>'
 const mediaSkeletonStyle = `<style id="media-skeleton-style">@keyframes media-skeleton-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}#main img[data-media-skeleton-pending],#main video[data-media-skeleton-pending]{background-color:#e7e9e6!important;background-image:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.62) 50%,transparent 80%)!important;background-position:200% 0;background-repeat:no-repeat!important;background-size:200% 100%!important;animation:media-skeleton-shimmer 1.35s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#main img[data-media-skeleton-pending],#main video[data-media-skeleton-pending]{animation:none;background-position:0 0}}</style>`
 const mediaSkeletonRuntime = `<script id="media-skeleton-runtime">(()=>{if(globalThis.__MEDIA_SKELETON_INSTALLED__)return;globalThis.__MEDIA_SKELETON_INSTALLED__=!0;const e="data-media-skeleton-pending",t='video,img:not([src$=".svg"]):not([src^="data:"])',n=new WeakMap,i=()=>/^\\/work\\/[^/]+\\/?$/.test(location.pathname),a=e=>e instanceof HTMLImageElement?e.complete&&e.naturalWidth>0:e instanceof HTMLVideoElement&&e.readyState>=2,o=t=>{t.removeAttribute(e);const i=n.get(t);i&&(t.removeEventListener(i.event,i.done),t.removeEventListener("error",i.done),n.delete(t))},r=t=>{if(!i()||!t.matches('video,img:not([src$=".svg"]):not([src^="data:"])'))return;if(a(t)){o(t);return}t.setAttribute(e,"");if(n.has(t))return;const r=t instanceof HTMLImageElement?"load":"loadeddata",d=()=>o(t);n.set(t,{event:r,done:d}),t.addEventListener(r,d,{once:!0}),t.addEventListener("error",d,{once:!0}),a(t)&&d()},d=(e=document)=>{if(!i())return;e instanceof Element&&e.matches(t)&&r(e),e.querySelectorAll?.(t).forEach(r)};d();new MutationObserver(e=>{if(!i())return;for(const t of e)"attributes"===t.type?r(t.target):t.addedNodes.forEach(d)}).observe(document.documentElement,{subtree:!0,childList:!0,attributes:!0,attributeFilter:["src","srcset","poster"]}),document.addEventListener("framer:pageview",()=>queueMicrotask(()=>d()))})()</script>`
+const aboutCardIllustrationRuntime = `<script id="about-card-illustration-runtime">(()=>{if(globalThis.__ABOUT_CARD_ILLUSTRATIONS_PRELOADED__)return;globalThis.__ABOUT_CARD_ILLUSTRATIONS_PRELOADED__=!0;const e=["/assets/images/cr1PUzAdAA3rmP78GMF24glKQ-5f6dfe76.svg","/assets/images/YMWf1SGnS5eRcYew7bwUhFxZQ-cae97097.svg","/assets/images/f8Y75mfr5inFlIQcm9D5M0CaakU-0b168f35.svg","/assets/images/eMa6I5Q7kfp6QrlICL6mHF4IXng-123a6e31.svg"],t=new Set,n=()=>{if(!/^\\/about\\/?$/.test(location.pathname))return;for(const n of e){if(t.has(n))continue;t.add(n);const e=document.createElement("link");e.rel="preload",e.as="image",e.href=n,document.head.append(e)}};n(),document.addEventListener("framer:pageview",()=>queueMicrotask(n))})()</script>`
+const aboutCvRuntime = `<script id="about-cv-runtime">(()=>{
+  if(globalThis.__ABOUT_CV_RUNTIME_INSTALLED__)return
+  globalThis.__ABOUT_CV_RUNTIME_INSTALLED__=true
+
+  const cvPath="/assets/docs/Lam-Huu-Tai-Senior-UIUX-Designer.pdf"
+  const text=(element)=>(element.textContent||"").replace(/\\s+/g," ").trim()
+  const isAbout=()=>/^\\/about\\/?$/.test(location.pathname)
+  let resumeHovered=false
+
+  const syncResumeCursorLabel=()=>{
+    const cursorLabel=resumeHovered?"Download cv":"back to home"
+    document.querySelectorAll('[data-framer-name="Back to Home"] p').forEach((element)=>{
+      if(element.textContent!==cursorLabel)element.textContent=cursorLabel
+    })
+  }
+
+  const installResumeLink=()=>{
+    const label=[...document.querySelectorAll("p")].find(
+      (element)=>text(element)==="Resume"&&element.closest(".framer-692wej"),
+    )
+    const host=label?.closest(".framer-692wej")
+    if(!host)return
+    if(host.querySelector("[data-about-cv-resume]"))return
+
+    const link=document.createElement("a")
+    link.href=cvPath
+    link.target="_blank"
+    link.rel="noopener"
+    link.setAttribute("aria-label","Download Resume")
+    link.setAttribute("data-about-cv-resume","")
+    link.setAttribute("data-framer-cursor","9ms2ix")
+    link.style.cssText="position:absolute;top:0;right:0;left:0;height:40px;z-index:2;color:inherit;text-decoration:none"
+    link.addEventListener("pointerenter",()=>{resumeHovered=true;schedule()})
+    link.addEventListener("pointerleave",()=>{resumeHovered=false;schedule()})
+    link.addEventListener("focus",()=>{resumeHovered=true;schedule()})
+    link.addEventListener("blur",()=>{resumeHovered=false;schedule()})
+    host.append(link)
+  }
+
+  const apply=()=>{
+    installResumeLink()
+    syncResumeCursorLabel()
+    if(!isAbout())return
+    document.querySelectorAll("p").forEach((element)=>{
+      if(text(element)==="Apr 2025 - Present")element.textContent="Apr 2025 - Apr 2026"
+    })
+  }
+
+  const schedule=()=>{
+    cancelAnimationFrame(schedule.frame)
+    schedule.frame=requestAnimationFrame(apply)
+  }
+
+  document.readyState==="loading"
+    ? document.addEventListener("DOMContentLoaded",schedule,{once:true})
+    : schedule()
+  document.addEventListener("framer:pageview",schedule)
+  new MutationObserver(schedule).observe(document.documentElement,{subtree:true,childList:true})
+})()</script>`
 const fullColumn =
   "(min-width: 1440px) calc(100vw - 596px), (max-width: 1439.98px) 100vw"
 const halfColumn =
@@ -123,6 +185,7 @@ for (const page of pages) {
   let html = await readFile(pageUrl, "utf8")
 
   html = html.replaceAll(oldRuntimeName, newRuntimeName)
+  html = html.replaceAll("Apr 2025 - Present", "Apr 2025 - Apr 2026")
   html = html.replaceAll(
     "https://framerusercontent.com../assets/",
     "https://framerusercontent.com/assets/",
@@ -164,8 +227,13 @@ for (const page of pages) {
   html = html.replace(/<style id="media-skeleton-style">[\s\S]*?<\/style>/g, "")
   html = html.replace(/<script id="media-skeleton-runtime">[\s\S]*?<\/script>/g, "")
   html = html.replace(
+    /<script id="about-card-illustration-runtime">[\s\S]*?<\/script>/g,
+    "",
+  )
+  html = html.replace(/<script id="about-cv-runtime">[\s\S]*?<\/script>/g, "")
+  html = html.replace(
     "</head>",
-    `${mediaSkeletonStyle}${mediaSkeletonRuntime}</head>`,
+    `${mediaSkeletonStyle}${mediaSkeletonRuntime}${aboutCardIllustrationRuntime}${aboutCvRuntime}</head>`,
   )
   html = html.replaceAll(externalCmsRouterScript, "")
   html = html.replace(/<script id="local-cms-router">[\s\S]*?<\/script>/g, "")
@@ -211,5 +279,29 @@ const badgeRuntimePattern =
   /\(function\(\)\{J&&v\(\(\)=>\{_\(document\.getElementById\(`__framer-badge-container`\)[\s\S]*?\}\)\}\)\(\)/
 const mainRuntime = (await readFile(mainRuntimeUrl, "utf8")).replace(badgeRuntimePattern, "")
 await writeFile(mainRuntimeUrl, mainRuntime)
+
+const aboutRuntimeUrl = new URL(`../assets/js/${aboutRuntimeName}`, import.meta.url)
+const avatarScrollTargetPattern =
+  /(__framer__transformTargets:\[\{target:\{opacity:1,rotate:0,rotateX:0,rotateY:0,scale:1,skewX:0,skewY:0,x:0,y:0\}\},\{target:\{opacity:1,rotate:0,rotateX:0,rotateY:0,scale:1,skewX:0,skewY:0,x:0,y:)(?:2e3|1200)(\}\}\][\s\S]{0,500}nodeId:`UbVc6ouJP`)/
+const aboutRuntime = await readFile(aboutRuntimeUrl, "utf8")
+if (!avatarScrollTargetPattern.test(aboutRuntime)) {
+  throw new Error("Unable to locate the About avatar scroll transform")
+}
+await writeFile(
+  aboutRuntimeUrl,
+  aboutRuntime.replace(
+    avatarScrollTargetPattern,
+    (_match, prefix, suffix) => `${prefix}1200${suffix}`,
+  ),
+)
+
+const dataDirectoryUrl = new URL("../assets/data/", import.meta.url)
+for (const entry of await readdir(dataDirectoryUrl, { withFileTypes: true })) {
+  if (!entry.isFile() || !entry.name.endsWith(".json")) continue
+  const dataUrl = new URL(entry.name, dataDirectoryUrl)
+  const data = await readFile(dataUrl, "utf8")
+  const updatedData = data.replaceAll("Apr 2025 - Present", "Apr 2025 - Apr 2026")
+  if (updatedData !== data) await writeFile(dataUrl, updatedData)
+}
 
 console.log(`Optimized ${pages.length} static pages`)

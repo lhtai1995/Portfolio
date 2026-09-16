@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { createHash } from "node:crypto"
 import { readFile, readdir, stat } from "node:fs/promises"
 import vm from "node:vm"
 
@@ -15,8 +16,18 @@ const pages = [
 ]
 
 const mainRuntimeName = "script_main.dibiALzl-e0086847.js"
+const aboutRuntimeName =
+  "XiYD0G9KsHNZLodXeieKkywoAP9Z6XSKvwPFrKNUxOg.CM0dRMLQ-e6ce9e73.js"
 const primaryFontPreload =
   '<link rel="preload" href="/assets/fonts/sh6WdegxUPLwf6maNVTPdFTJOG8-9c7aaf26.woff2" as="font" type="font/woff2" crossorigin>'
+const cvPath = "/assets/docs/Lam-Huu-Tai-Senior-UIUX-Designer.pdf"
+const cvSha256 = "86a1d66856d0dbd4cfb4de3338e32295d31a1f40737ad4e77a94b9f7644aec14"
+const aboutCardIllustrations = [
+  "/assets/images/cr1PUzAdAA3rmP78GMF24glKQ-5f6dfe76.svg",
+  "/assets/images/YMWf1SGnS5eRcYew7bwUhFxZQ-cae97097.svg",
+  "/assets/images/f8Y75mfr5inFlIQcm9D5M0CaakU-0b168f35.svg",
+  "/assets/images/eMa6I5Q7kfp6QrlICL6mHF4IXng-123a6e31.svg",
+]
 
 const responsiveImages = {
   "work/zoneb.html": {
@@ -195,6 +206,16 @@ for (const page of pages) {
     1,
     `${page}: media skeleton runtime must be installed exactly once`,
   )
+  assert.equal(
+    html.split('id="about-card-illustration-runtime"').length - 1,
+    1,
+    `${page}: About illustration preloader must be available for direct and SPA navigation`,
+  )
+  assert.equal(
+    html.split('id="about-cv-runtime"').length - 1,
+    1,
+    `${page}: About CV links must survive direct and SPA navigation`,
+  )
 
   const imageRules = responsiveImages[page]
   if (imageRules) {
@@ -238,6 +259,130 @@ for (const page of pages) {
     )
   }
 }
+
+const cvBytes = await readFile(new URL(`..${cvPath}`, import.meta.url))
+assert.match(cvBytes.subarray(0, 8).toString("ascii"), /^%PDF-/, "CV asset must be a PDF")
+assert.equal(
+  createHash("sha256").update(cvBytes).digest("hex"),
+  cvSha256,
+  "the published CV must be the exact user-supplied file",
+)
+
+const aboutHtml = await readFile(new URL("../about.html", import.meta.url), "utf8")
+const aboutMarkup = aboutHtml.replace(
+  /<script id="about-cv-runtime">[\s\S]*?<\/script>/,
+  "",
+)
+assert.doesNotMatch(aboutMarkup, /Apr 2025 - Present/, "About must not show the stale DOL date")
+assert.match(aboutHtml, /Apr 2025 - Apr 2026/, "About must show the updated DOL date")
+const aboutCvRuntimeSource =
+  aboutHtml.match(/<script id="about-cv-runtime">([\s\S]*?)<\/script>/)?.[1] ?? ""
+assert.ok(aboutCvRuntimeSource, "missing the About CV runtime")
+assert.ok(aboutCvRuntimeSource.includes(cvPath), "About CV links must target the local PDF")
+assert.match(
+  aboutCvRuntimeSource,
+  /data-about-cv-resume/,
+  "the top Resume control must be upgraded into a download link",
+)
+assert.match(
+  aboutCvRuntimeSource,
+  /link\.target="_blank"/,
+  "Resume must open the PDF in a new browser tab",
+)
+assert.doesNotMatch(
+  aboutCvRuntimeSource,
+  /link\.download=/,
+  "Resume must navigate to the PDF instead of forcing a download",
+)
+assert.match(
+  aboutCvRuntimeSource,
+  /data-framer-cursor.*9ms2ix/,
+  "Resume must reuse the same cursor animation variant as TLP",
+)
+assert.match(
+  aboutCvRuntimeSource,
+  /Download cv/,
+  "Resume cursor must identify the PDF action",
+)
+assert.match(
+  aboutCvRuntimeSource,
+  /link\.style\.cssText=.*height:40px/,
+  "Resume must expose the same 40px interaction height as TLP",
+)
+assert.doesNotMatch(
+  aboutCvRuntimeSource,
+  /host\.style/,
+  "Resume must not move its visible label while expanding the interaction area",
+)
+assert.doesNotMatch(
+  aboutCvRuntimeSource,
+  /data-about-cv-journey/,
+  "Journey must not install a separate CV download button",
+)
+assert.doesNotMatch(
+  aboutCvRuntimeSource,
+  /Download CV/,
+  "Journey must not expose the removed Download CV label",
+)
+
+const preloaderHtml = await readFile(new URL("../index.html", import.meta.url), "utf8")
+const aboutIllustrationSource =
+  preloaderHtml.match(
+    /<script id="about-card-illustration-runtime">([\s\S]*?)<\/script>/,
+  )?.[1] ?? ""
+assert.ok(aboutIllustrationSource, "missing the About card illustration preloader")
+
+function runAboutIllustrationPreloader(pathname) {
+  const appendedLinks = []
+  const listeners = new Map()
+  const location = { pathname }
+  const document = {
+    head: { append: (link) => appendedLinks.push(link) },
+    createElement: (tagName) => ({ tagName }),
+    addEventListener: (name, callback) => listeners.set(name, callback),
+  }
+
+  vm.runInNewContext(aboutIllustrationSource, {
+    document,
+    location,
+    queueMicrotask,
+  })
+
+  return { appendedLinks, listeners, location }
+}
+
+const directAboutPreload = runAboutIllustrationPreloader("/about")
+assert.deepEqual(
+  directAboutPreload.appendedLinks.map(({ href }) => href),
+  aboutCardIllustrations,
+  "direct About loads must request every card illustration before the cards enter the viewport",
+)
+for (const link of directAboutPreload.appendedLinks) {
+  assert.equal(link.rel, "preload", "About illustrations must use resource preloading")
+  assert.equal(link.as, "image", "About illustration preloads must be typed as images")
+}
+
+const spaAboutPreload = runAboutIllustrationPreloader("/work")
+assert.equal(
+  spaAboutPreload.appendedLinks.length,
+  0,
+  "non-About routes must not download About illustrations",
+)
+spaAboutPreload.location.pathname = "/about"
+spaAboutPreload.listeners.get("framer:pageview")?.()
+await Promise.resolve()
+assert.deepEqual(
+  spaAboutPreload.appendedLinks.map(({ href }) => href),
+  aboutCardIllustrations,
+  "SPA navigation to About must request every card illustration",
+)
+spaAboutPreload.listeners.get("framer:pageview")?.()
+await Promise.resolve()
+assert.equal(
+  spaAboutPreload.appendedLinks.length,
+  aboutCardIllustrations.length,
+  "repeated About pageview events must not duplicate illustration preloads",
+)
 
 const detailHtml = await readFile(new URL("../work/zoneb.html", import.meta.url), "utf8")
 const mediaSkeletonSource =
@@ -388,6 +533,19 @@ for (const page of videoPages) {
 const mainRuntime = await readFile(
   new URL(`../assets/js/${mainRuntimeName}`, import.meta.url),
   "utf8",
+)
+
+const aboutRuntime = await readFile(
+  new URL(`../assets/js/${aboutRuntimeName}`, import.meta.url),
+  "utf8",
+)
+const avatarScrollTarget = aboutRuntime.match(
+  /__framer__transformTargets:\[\{target:\{opacity:1,rotate:0,rotateX:0,rotateY:0,scale:1,skewX:0,skewY:0,x:0,y:0\}\},\{target:\{opacity:1,rotate:0,rotateX:0,rotateY:0,scale:1,skewX:0,skewY:0,x:0,y:([\de.]+)\}\}\][\s\S]{0,500}nodeId:`UbVc6ouJP`/,
+)?.[1]
+assert.equal(
+  Number(avatarScrollTarget),
+  1200,
+  "About avatar must use the reduced 1200px vertical scroll distance",
 )
 
 assert.match(mainRuntime, /sourceSnapshotSanitizer/, "missing source snapshot sanitizer")
