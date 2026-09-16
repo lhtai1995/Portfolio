@@ -21,7 +21,7 @@ const aboutRuntimeName =
 const primaryFontPreload =
   '<link rel="preload" href="/assets/fonts/sh6WdegxUPLwf6maNVTPdFTJOG8-9c7aaf26.woff2" as="font" type="font/woff2" crossorigin>'
 const cvPath = "/assets/docs/Lam-Huu-Tai-Senior-UIUX-Designer.pdf"
-const cvSha256 = "956c2857dd0873e201898286810c43310acf682fe3c91d04d5be595fe9d9b5d0"
+const cvSha256 = "5044aa9b57281a49aaf932b0e7dd6723bf1aca457b3090dd9a1adf564d1d586c"
 const aboutCardIllustrations = [
   "/assets/images/cr1PUzAdAA3rmP78GMF24glKQ-5f6dfe76.svg",
   "/assets/images/YMWf1SGnS5eRcYew7bwUhFxZQ-cae97097.svg",
