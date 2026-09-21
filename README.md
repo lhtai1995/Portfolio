@@ -51,3 +51,13 @@ integrity, and the Vercel configuration.
 5. In **Project Settings** → **Domains**, add `lamhuutai.com` and follow Vercel's DNS prompt.
 
 No environment variables, Framer token, database, or paid media service is required.
+
+## Google Analytics
+
+All nine HTML pages include the Google tag for the **My Portfolio** GA4 web stream
+(`G-6RXBHV60E2`). Enhanced measurement is enabled in the Google Analytics stream
+settings; no additional manual page-view event is sent by this integration.
+
+Deploy the updated HTML files to publish the tag. Then open `https://lamhuutai.com`
+and check the stream's **Test** button and the **Realtime** report in Google Analytics.
+Local previews also load the tag, so preview visits can appear in this property.
