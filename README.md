@@ -22,7 +22,9 @@ npm run preview
 ```
 
 Open `http://localhost:3000`. Viewports below 1365 px intentionally show the desktop
-experience notice.
+experience notice. All routes use the same desktop breakpoint from 1365 px, including
+direct loads and client-side navigation. Keep the HTML hydration metadata, route metadata,
+React variant queries, and responsive CSS in sync when changing this threshold.
 
 ## Validate a release
 
@@ -34,7 +36,16 @@ npm test
 `npm run optimize` is safe to run repeatedly. It localizes any newly introduced Framer
 assets, preserves the static UI optimizations, and removes unreferenced duplicate files.
 The test suite checks all nine pages, clean routes, local media URLs, deployment file
-integrity, and the Vercel configuration.
+integrity, and the Vercel configuration. It also checks the initial HTML and compiled
+React render output for the Home and About contact videos. Browser playback and scroll
+effects still need a visual check. Breakpoint regressions cover all nine pages across
+mobile widths, the desktop boundary, and larger desktop widths in all four rendering layers.
+
+The contact video replaces the ticker children in both the exported HTML and the
+corresponding React page bundles. Keep the surrounding Framer scroll transforms intact;
+do not replace React-owned children with a timer or DOM observer. When changing a page
+bundle, update its content hash and references, then the main loader's hash and references,
+because Vercel caches these assets as immutable.
 
 ## Deploy with Vercel and GitHub
 

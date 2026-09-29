@@ -15,9 +15,9 @@ const pages = [
   "work/skeleton.html",
 ]
 
-const mainRuntimeName = "script_main.dibiALzl-e0086847.js"
+const mainRuntimeName = "script_main.dibiALzl-b1f25cdb.js"
 const aboutRuntimeName =
-  "XiYD0G9KsHNZLodXeieKkywoAP9Z6XSKvwPFrKNUxOg.CM0dRMLQ-e6ce9e73.js"
+  "XiYD0G9KsHNZLodXeieKkywoAP9Z6XSKvwPFrKNUxOg.CM0dRMLQ-cbf38372.js"
 const primaryFontPreload =
   '<link rel="preload" href="/assets/fonts/sh6WdegxUPLwf6maNVTPdFTJOG8-9c7aaf26.woff2" as="font" type="font/woff2" crossorigin>'
 const cvPath = "/assets/docs/Lam-Huu-Tai-Senior-UIUX-Designer.pdf"
@@ -222,14 +222,14 @@ for (const page of pages) {
     for (const asset of imageRules.full) {
       assert.match(
         imageTag(html, asset),
-        /sizes="\(min-width: 1440px\) calc\(100vw - 596px\), \(max-width: 1439\.98px\) 100vw"/,
+        /sizes="\(min-width: 1365px\) calc\(100vw - 596px\), \(max-width: 1364\.98px\) 100vw"/,
         `${page}: ${asset} must declare its full-column rendered width`,
       )
     }
     for (const asset of imageRules.half) {
       assert.match(
         imageTag(html, asset),
-        /sizes="\(min-width: 1440px\) calc\(\(100vw - 620px\) \/ 2\), \(max-width: 1439\.98px\) 100vw"/,
+        /sizes="\(min-width: 1365px\) calc\(\(100vw - 620px\) \/ 2\), \(max-width: 1364\.98px\) 100vw"/,
         `${page}: ${asset} must declare its half-column rendered width`,
       )
     }

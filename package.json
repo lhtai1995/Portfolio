@@ -11,6 +11,6 @@
     "optimize:static": "node scripts/optimize-static.mjs",
     "preview": "npx serve .",
     "start": "npx serve .",
-    "test": "node tests/source-regressions.mjs"
+    "test": "node tests/source-regressions.mjs && node --test tests/ticker-render.mjs tests/breakpoints.mjs"
   }
 }
