@@ -392,7 +392,7 @@
     : schedule()
   document.addEventListener("framer:pageview",schedule)
   new MutationObserver(schedule).observe(document.documentElement,{subtree:true,childList:true})
-})()</script><script id="local-cms-router">;(function installLocalCmsRouter() {
+})()</script><script id="ticker-video-runtime-shared">(()=>{if(globalThis.__TICKER_VIDEO_SHARED__)return;globalThis.__TICKER_VIDEO_SHARED__=!0;const install=()=>{const heading=[...document.querySelectorAll("h1")].find(e=>e.textContent.replace(/\s+/g," ").trim()==="You got a messy idea?");let node=heading?.parentElement;while(node){const ticker=[...node.children].find(e=>e.querySelectorAll?.("ul").length>=3);if(ticker&&!ticker.dataset.tickerVideoContainer){ticker.dataset.tickerVideoContainer="";ticker.innerHTML='<video src="/assets/media/Zoom%20out%20video.mp4" autoplay muted loop playsinline aria-label="Portfolio preview" style="display:block;width:100%;height:100%;object-fit:cover"></video>';return}node=node.parentElement}};let timer;const schedule=()=>{clearInterval(timer);timer=setInterval(()=>{install();if(document.querySelector("[data-ticker-video-container]"))clearInterval(timer)},150);setTimeout(()=>clearInterval(timer),15000)};schedule();document.addEventListener("framer:pageview",schedule)})()</script><script id="local-cms-router">;(function installLocalCmsRouter() {
   if (globalThis.__LOCAL_CMS_ROUTER_INSTALLED__) return
   globalThis.__LOCAL_CMS_ROUTER_INSTALLED__ = true
 
