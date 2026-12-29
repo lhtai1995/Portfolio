@@ -4,7 +4,7 @@ Web tĩnh, nội dung sửa được trong trình duyệt. Không có server, kh
 
 ## Sửa nội dung
 
-1. Mở `https://lamhuutai.com/admin`, bấm **Sign In with Token**.
+1. Mở `https://www.lamhuutai.com/admin`, bấm **Sign In Using Access Token**.
 2. Cửa sổ hiện ra có link sang GitHub để tạo token. Đăng nhập bằng `lhtai1995`, chọn đúng repo `Portfolio`, quyền **Contents: Read and write**. Chỉ dán token vào trang `/admin`, không gửi cho ai.
 3. Sửa rồi bấm **Save**. CMS commit thẳng vào repo bằng tài khoản `lhtai1995`, Vercel tự build và lên web sau vài phút.
 

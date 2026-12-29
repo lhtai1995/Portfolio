@@ -13,7 +13,7 @@ import { cmsConfig } from "./cms-config.mjs";
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
 const TMP = path.join(ROOT, ".cache/server");
-const ORIGIN = "https://lamhuutai.com";
+const ORIGIN = "https://www.lamhuutai.com";
 const NOTICE_QUERY = "(min-width:1365px)";
 const at = (...p) => path.join(ROOT, ...p);
 const read = (file) => fs.readFile(at(file), "utf8");

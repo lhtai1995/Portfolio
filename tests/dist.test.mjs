@@ -34,7 +34,7 @@ test("internal links lead to a page", () => {
 test("every page has its search tags and the desktop notice", () => {
   for (const p of pages) {
     assert.match(html[p], /<title>[^<]+<\/title>/);
-    assert.ok(html[p].includes(`<link rel="canonical" href="https://lamhuutai.com${p === "index" ? "" : `/${p}`}">`), p);
+    assert.ok(html[p].includes(`<link rel="canonical" href="https://www.lamhuutai.com${p === "index" ? "" : `/${p}`}">`), p);
     assert.match(html[p], /id="desktop-experience-notice"/);
     assert.match(html[p], /G-6RXBHV60E2/);
   }
