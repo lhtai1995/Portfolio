@@ -1,0 +1,6 @@
+/* Project gallery */
+.gallery { display: grid; gap: 24px; grid-auto-rows: min-content; grid-template-columns: repeat(6, minmax(0, 1fr)); justify-content: center; padding: 48px; position: relative; width: 100%; }
+.gallery-item { align-self: start; border-radius: 4px; justify-self: start; overflow: clip; position: relative; width: 100%; }
+.gallery .gallery-image { flex: none; height: auto; position: relative; width: 100%; }
+.video { border-radius: 4px; display: block; height: auto; object-fit: cover; width: 100%; }
+.video-fill { display: block; height: 100%; object-fit: cover; width: 100%; }

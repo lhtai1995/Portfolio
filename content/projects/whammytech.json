@@ -1,0 +1,75 @@
+{
+  "title": "Whamy Tech",
+  "order": 2,
+  "recent": true,
+  "category": "Technology",
+  "role": "UI/UX Designer & Developer",
+  "year": "2024",
+  "description": "A modern digital experience for a software and digital solutions company, transforming a broad range of technical services and complex projects into a clear, structured, and approachable web experience.",
+  "link": "https://whammytech.com/",
+  "color": "#ff6500",
+  "cover": "/uploads/whammytech/cover.avif",
+  "highlights": [
+    "/uploads/whammytech/highlight-1.avif",
+    "/uploads/whammytech/highlight-2.avif",
+    "/uploads/whammytech/highlight-3.avif",
+    "/uploads/whammytech/highlight-4.avif"
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "file": "/uploads/whammytech/01.mp4",
+      "width": "half"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/whammytech/02.mp4",
+      "width": "half"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/whammytech/03.avif",
+      "width": "full"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/whammytech/04.mp4",
+      "width": "third"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/whammytech/05.mp4",
+      "width": "third"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/whammytech/06.mp4",
+      "width": "third"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/whammytech/07.avif",
+      "width": "full"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/whammytech/08.mp4",
+      "width": "full"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/whammytech/09.mp4",
+      "width": "third"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/whammytech/10.mp4",
+      "width": "third"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/whammytech/11.mp4",
+      "width": "third"
+    }
+  ]
+}

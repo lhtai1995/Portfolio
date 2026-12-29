@@ -1,0 +1,32 @@
+{
+  "brand": "TLP",
+  "availability": {
+    "line1": "Available for business",
+    "line2": "& new collaborations"
+  },
+  "resume": {
+    "label": "Resume",
+    "file": "/uploads/docs/Lam-Huu-Tai-Senior-UIUX-Designer.pdf"
+  },
+  "contact": {
+    "title": "Have something in mind?",
+    "text": "Let’s turn the idea into something clear, useful, and ready to ship.",
+    "emailLabel": "Come say hi",
+    "email": "lhtai.1995@gmail.com",
+    "phoneLabel": "Phone number",
+    "phone": "(+84) 969 041 651",
+    "zaloLabel": "Zalo",
+    "zalo": "https://zalo.me/0969041651",
+    "linkedinLabel": "LinkedIn",
+    "linkedinText": "Let's connect",
+    "linkedin": "https://www.linkedin.com/in/lhtai1995"
+  },
+  "footer": {
+    "title": "You got a messy idea?",
+    "line1": "Let's make",
+    "line2": "it happen.",
+    "video": "/uploads/site/portfolio-preview.mp4"
+  },
+  "desktopNotice": "For the best experience, please view on a desktop or laptop",
+  "loading": "Tai Lam Portfolio"
+}
