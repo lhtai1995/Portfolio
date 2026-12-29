@@ -1,0 +1,55 @@
+{
+  "title": "ZoneB Media",
+  "order": 1,
+  "recent": true,
+  "category": "Agency",
+  "role": "UI/UX Designer & Developer",
+  "year": "2025",
+  "description": "A bold digital experience for a social creative agency, translating Zone B’s platform-first mindset, cultural relevance, and creative capabilities into a fast-moving, expressive web experience built around its work and services.",
+  "link": "https://zonebmedia.com/",
+  "color": "#fc9605",
+  "cover": "/uploads/zoneb/cover.avif",
+  "highlights": [
+    "/uploads/zoneb/highlight-1.avif",
+    "/uploads/zoneb/highlight-2.avif",
+    "/uploads/zoneb/highlight-3.avif",
+    "/uploads/zoneb/highlight-4.avif"
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "file": "/uploads/zoneb/01.avif",
+      "width": "full"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/zoneb/02.mp4",
+      "width": "half"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/zoneb/03.mp4",
+      "width": "half"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/zoneb/04.png",
+      "width": "full"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/zoneb/05.avif",
+      "width": "half"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/zoneb/06.mp4",
+      "width": "half"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/zoneb/07.png",
+      "width": "full"
+    }
+  ]
+}

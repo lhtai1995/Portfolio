@@ -1,0 +1,50 @@
+{
+  "title": "Skeleton",
+  "order": 5,
+  "recent": false,
+  "category": "Template",
+  "role": "UI/UX Designer & Developer",
+  "year": "2023",
+  "description": "A flexible Framer template built for fintech and digital wallet products, combining a polished visual system, reusable content sections, responsive layouts, and purposeful interactions for a fast, customizable launch.",
+  "link": "https://skeleton.framer.website/",
+  "color": "#4e87fb",
+  "cover": "/uploads/skeleton/cover.avif",
+  "highlights": [],
+  "blocks": [
+    {
+      "type": "image",
+      "file": "/uploads/skeleton/01.avif",
+      "width": "full"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/skeleton/02.avif",
+      "width": "full"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/skeleton/03.avif",
+      "width": "full"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/skeleton/04.avif",
+      "width": "full"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/skeleton/05.avif",
+      "width": "full"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/skeleton/06.avif",
+      "width": "full"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/skeleton/07.avif",
+      "width": "full"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "seo": {
+    "title": "About",
+    "description": "Welcome to my portfolio"
+  },
+  "intro": "Hi, I'm Tai Lam, a Product Designer based in HCMC, with 5+ years of experience designing digital products.",
+  "introDetail": "I specialize in turning fuzzy requirements into clear interfaces, prototypes, and handoff-ready design systems—leveraging AI workflows, no-code, and vibe coding to rapidly validate and build functional digital experiences.",
+  "industries": [
+    "EdTech",
+    "E-commerce",
+    "Loyalty",
+    "Finance",
+    "Travel",
+    "Blockchain"
+  ],
+  "cta": "Let’s work together",
+  "contribute": {
+    "title": "Where I can contribute.",
+    "cards": [
+      {
+        "title": "Systems & Execution",
+        "text": "I build scalable Design Systems and work closely with engineering to deliver consistent product."
+      },
+      {
+        "title": "Validation & Motion",
+        "text": "I build high-fidelity prototypes and define interactions to validate ideas early and reduce development risks."
+      },
+      {
+        "title": "Interface Architecture",
+        "text": "I design high-craft interfaces with strong hierarchy, scalable patterns, and precise visual direction."
+      },
+      {
+        "title": "Product Strategy",
+        "text": "I bridge user needs with business goals, shaping clear product logic and scalable user journeys."
+      }
+    ]
+  },
+  "journey": {
+    "title": "Journey across\nproduct teams.",
+    "items": [
+      {
+        "company": "Dol English",
+        "link": "https://dolthpt.vn/",
+        "role": "Sr. Product Designer",
+        "period": "Apr 2025 - Apr 2026",
+        "text": "Designed learning experiences for students at DOL English across websites, web apps, and digital products that support their learning journey. Collaborated with Product Owners and Developers to create intuitive user flows, polished interfaces, and scalable design systems, continuously improving the experience based on user feedback and behavior."
+      },
+      {
+        "company": "Whammy Tech",
+        "link": "https://whammytech.com",
+        "role": "Sr. UI/UX Designer",
+        "period": "Jul 2024 - Apr 2025",
+        "text": "Designed LF Warehouse, a unified e-commerce hub for managing inventory, orders, and data across multiple marketplaces, and Antarctic Exchange, a decentralized trading platform on Arbitrum. My work covered product UI, design systems, rebranding."
+      },
+      {
+        "company": "Innomize Tech",
+        "link": "https://innomizetech.com",
+        "role": "UI/UX Designer",
+        "period": "May 2021 - Jun 2024",
+        "text": "Worked with Product Owners and Engineers across projects including MIRAI TWIN, Dibee, and Britescout, transforming complex product requirements into intuitive digital experiences. Contributed throughout the design process, from user flows and interface design to prototyping, user behavior analysis, and implementation."
+      },
+      {
+        "company": "Success Software",
+        "link": "https://successsoftware.global",
+        "role": "Graphic, UI/UX Designer",
+        "period": "Jun 2020 - May 2021",
+        "text": "Focused primarily on graphic and visual design, creating brand identities, marketing materials, and video content for Success Software Solution Services. Alongside visual design, I also contributed to website redesigns and UI/UX improvements to support the company’s digital presence."
+      }
+    ]
+  },
+  "philosophy": {
+    "title": "Design Philosophy",
+    "text": "I don't believe in a one-size-fits-all process. Every project has its own goals, constraints, and challenges. Instead, I rely on a set of principles that guide my decisions—from defining the right problem to designing products that can grow over time.",
+    "principles": [
+      {
+        "title": "Clarity First",
+        "text": "Good design begins by understanding the problem, aligning goals, and defining success before exploring solutions."
+      },
+      {
+        "title": "Keep It Simple",
+        "text": "I focus on structure, hierarchy, and interaction first. Visual polish only matters when the experience already makes sense."
+      },
+      {
+        "title": "Think In Systems",
+        "text": "Every decision should scale. Components, patterns, and interactions are built to support future growth—not just today's requirements."
+      },
+      {
+        "title": "Learn Through Iteration",
+        "text": "Feedback, prototypes, and real-world testing guide the work. Strong products are shaped through continuous refinement, not assumptions."
+      },
+      {
+        "title": "Build For Longevity",
+        "text": "A design is only successful when it can be built, maintained, and deliver value beyond the handoff."
+      }
+    ],
+    "cta": "Hire This Approach"
+  },
+  "toolkit": {
+    "title": "My Toolkit",
+    "text": "A collection of tools I use to explore ideas, design interfaces, prototype interactions, and bring concepts to life."
+  },
+  "nav": [
+    "Intro",
+    "Journey",
+    "Approach",
+    "Tools",
+    "Contact"
+  ]
+}

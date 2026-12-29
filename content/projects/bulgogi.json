@@ -1,0 +1,70 @@
+{
+  "title": "Bulgogi",
+  "order": 3,
+  "recent": true,
+  "category": "Loyalty",
+  "role": "UI/UX Designer",
+  "year": "2024",
+  "description": "A mobile web app for restaurant loyalty, designed to help customers scan QR codes, collect points, redeem rewards, track visit history, and stay updated with the restaurant through a simple, engaging experience.",
+  "link": "",
+  "color": "#f99d33",
+  "cover": "/uploads/bulgogi/cover.avif",
+  "highlights": [
+    "/uploads/bulgogi/highlight-1.avif",
+    "/uploads/bulgogi/highlight-2.avif",
+    "/uploads/bulgogi/highlight-3.avif",
+    "/uploads/bulgogi/highlight-4.avif"
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "file": "/uploads/bulgogi/01.avif",
+      "width": "half"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/bulgogi/02.mp4",
+      "width": "half"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/bulgogi/03.mp4",
+      "width": "full"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/bulgogi/04.avif",
+      "width": "full"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/bulgogi/05.avif",
+      "width": "half"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/bulgogi/06.avif",
+      "width": "half"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/bulgogi/07.mp4",
+      "width": "full"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/bulgogi/08.avif",
+      "width": "half"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/bulgogi/09.avif",
+      "width": "half"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/bulgogi/10.mp4",
+      "width": "full"
+    }
+  ]
+}

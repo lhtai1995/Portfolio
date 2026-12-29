@@ -1,0 +1,45 @@
+{
+  "title": "Bumblefoot",
+  "order": 4,
+  "recent": false,
+  "category": "Artist",
+  "role": "Developer",
+  "year": "2024",
+  "description": "A rich digital ecosystem for musician and producer Ron “Bumblefoot” Thal, bringing music, studio work, discography, merchandise, gear, content, and personal ventures together through a cohesive and highly expressive web experience.",
+  "link": "",
+  "color": "#fe3f24",
+  "cover": "/uploads/zone-b/cover.avif",
+  "highlights": [
+    "/uploads/zone-b/highlight-1.webp",
+    "/uploads/zone-b/highlight-2.avif",
+    "/uploads/zone-b/highlight-3.avif",
+    "/uploads/zone-b/highlight-4.avif"
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "file": "/uploads/zone-b/01.mp4",
+      "width": "half"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/zone-b/02.mp4",
+      "width": "half"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/zone-b/03.avif",
+      "width": "full"
+    },
+    {
+      "type": "video",
+      "file": "/uploads/zone-b/04.mp4",
+      "width": "half"
+    },
+    {
+      "type": "image",
+      "file": "/uploads/zone-b/05.avif",
+      "width": "half"
+    }
+  ]
+}

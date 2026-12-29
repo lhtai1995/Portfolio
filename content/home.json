@@ -1,0 +1,56 @@
+{
+  "seo": {
+    "title": "Home",
+    "description": "Welcome to my portfolio"
+  },
+  "hero": "Hey, it's **Tai Lam**. I'm a **Product  designer** based in HCMC, Vietnam. I solve problems by turning **imaginative daydreams** into **intuitive digital realities.**",
+  "tagline": "Playing with pixels for 5 years",
+  "statement": {
+    "a1": "I build scalable",
+    "a2": "Design",
+    "b": "Systems & Architecture,",
+    "c1": "craft fluid",
+    "c2": "Interactions",
+    "d": "& Motion, powered by a",
+    "e1": "core stack of",
+    "e2": "Figma",
+    "f": "Framer, and Vibe Coding"
+  },
+  "skillsLabel": "Core skills",
+  "skills": [
+    "Product\nDesign",
+    "Interaction\nDesign",
+    "Component\nArchitecture",
+    "Prototyping\n& Logic",
+    "Framer\nDevelopment",
+    "Vibe\nCoding"
+  ],
+  "recent": {
+    "line1": "Recent",
+    "line2": "work",
+    "more": "AND\nMORE"
+  },
+  "playground": {
+    "title": "Playground",
+    "text": "From little ideas to real things,",
+    "shiny": " built with vibe coding.",
+    "note": "*In progress, with the foundation already in place.",
+    "pos": {
+      "text": "A playful POS workflow app for orders, counters, and tiny daily chaos.",
+      "tags": [
+        "pos app",
+        "order flow",
+        "cash-up"
+      ]
+    },
+    "icon": {
+      "text": "A playful icon and sticker editor for creating, customizing, and exporting your own designs.",
+      "tags": [
+        "icon editor",
+        "sticker maker",
+        "design tool"
+      ]
+    },
+    "more": "More weird little builds\nare in progress."
+  }
+}

@@ -1,74 +1,43 @@
 # Tai Lam Portfolio
 
-Standalone static export of `lamhuutai.com`. Runtime images, videos, fonts, search indexes,
-and CMS payloads are stored in this repository, so page views do not consume Framer asset
-bandwidth.
+Web tĩnh, nội dung sửa được trong trình duyệt. Không có server, không có dịch vụ trả phí.
 
-## 📁 Exported Pages
-- [index.html](./index.html) (Source route: `/index`)
-- [about.html](./about.html) (Source route: `/about`)
-- [play-ground/play-ground.html](./play-ground/play-ground.html) (Source route: `/play-ground/play-ground`)
-- [work.html](./work.html) (Source route: `/work`)
-- [work/whammytech.html](./work/whammytech.html) (Source route: `/work/whammytech`)
-- [work/bulgogi.html](./work/bulgogi.html) (Source route: `/work/bulgogi`)
-- [work/zone-b.html](./work/zone-b.html) (Source route: `/work/zone-b`)
-- [work/skeleton.html](./work/skeleton.html) (Source route: `/work/skeleton`)
-- [work/zoneb.html](./work/zoneb.html) (Source route: `/work/zoneb`)
+## Sửa nội dung
 
-## Run locally
+1. Mở `https://lamhuutai.com/admin`, bấm **Sign In with Token**.
+2. Cửa sổ hiện ra có link sang GitHub để tạo token. Đăng nhập bằng `lhtai1995`, chọn đúng repo `Portfolio`, quyền **Contents: Read and write**. Chỉ dán token vào trang `/admin`, không gửi cho ai.
+3. Sửa rồi bấm **Save**. CMS commit thẳng vào repo bằng tài khoản `lhtai1995`, Vercel tự build và lên web sau vài phút.
 
-```bash
-npm run preview
-```
+**Thêm dự án:** Dự án → New. Điền thông tin, chọn cover, thêm khối hình hoặc video vào Gallery, chọn độ rộng (cả hàng, 1/2, 1/3). Trang Work, trang dự án, nút Next Project và sitemap tự cập nhật. Bật **Ẩn khỏi web** nếu chưa muốn công khai.
 
-Open `http://localhost:3000`. Viewports below 1365 px intentionally show the desktop
-experience notice. All routes use the same desktop breakpoint from 1365 px, including
-direct loads and client-side navigation. Keep the HTML hydration metadata, route metadata,
-React variant queries, and responsive CSS in sync when changing this threshold.
+**Home** hiện 3 dự án đầu tiên có bật **Recent work**, mỗi dự án cần 4 hình vuông.
 
-## Validate a release
+**Hình và video:** cứ tải file gốc lên (video dưới 40 MB). Lúc build, hình tự đổi sang AVIF nhiều kích cỡ, video nặng tự nén và bỏ tiếng.
+
+Nếu build lỗi, Vercel giữ nguyên bản đang chạy và ghi rõ file nào sai trong log.
+
+## Chạy trên máy
+
+Cần Node 20 trở lên.
 
 ```bash
-npm run optimize
-npm test
+npm install
+npm run dev
 ```
 
-`npm run optimize` is safe to run repeatedly. It localizes any newly introduced Framer
-assets, preserves the static UI optimizations, and removes unreferenced duplicate files.
-The test suite checks all nine pages, clean routes, local media URLs, deployment file
-integrity, and the Vercel configuration. It also checks the initial HTML and compiled
-React render output for the Home and About contact videos. Browser playback and scroll
-effects still need a visual check. Breakpoint regressions cover all nine pages across
-mobile widths, the desktop boundary, and larger desktop widths in all four rendering layers.
+Mở `http://localhost:3000`. Lần đầu mất vài phút vì phải nén hình, các lần sau chỉ vài giây.
 
-The contact video replaces the ticker children in both the exported HTML and the
-corresponding React page bundles. Keep the surrounding Framer scroll transforms intact;
-do not replace React-owned children with a timer or DOM observer. When changing a page
-bundle, update its content hash and references, then the main loader's hash and references,
-because Vercel caches these assets as immutable.
+## Cấu trúc
 
-## Deploy with Vercel and GitHub
+| Thư mục | Để làm gì |
+| --- | --- |
+| `content/` | Nội dung, CMS sửa ở đây |
+| `public/uploads/` | Hình, video, CV gốc |
+| `public/assets/` | Font, icon, hình cố định của giao diện |
+| `framer/` | Các component gốc từ Framer, giữ nguyên giao diện và chuyển động |
+| `src/` | Phần viết mới: gallery, video, nối nội dung vào component |
+| `scripts/` | `build.mjs` dựng trang, `media.mjs` nén hình và video, `cms-config.mjs` khai báo CMS |
+| `tests/` | Kiểm tra sau mỗi lần build |
 
-1. Commit and push this folder to GitHub.
-2. In Vercel, select **Add New** → **Project**, then import the GitHub repository.
-3. Use these project settings:
-   - Framework preset: `Other`
-   - Production branch: `main`
-   - Build command: `npm run build`
-   - Output directory: `.`
-   - Root directory: leave empty
-4. Deploy. `vercel.json` provides clean URLs and long-lived caching for content-addressed
-   assets.
-5. In **Project Settings** → **Domains**, add `lamhuutai.com` and follow Vercel's DNS prompt.
-
-No environment variables, Framer token, database, or paid media service is required.
-
-## Google Analytics
-
-All nine HTML pages include the Google tag for the **My Portfolio** GA4 web stream
-(`G-6RXBHV60E2`). Enhanced measurement is enabled in the Google Analytics stream
-settings; no additional manual page-view event is sent by this integration.
-
-Deploy the updated HTML files to publish the tag. Then open `https://lamhuutai.com`
-and check the stream's **Test** button and the **Realtime** report in Google Analytics.
-Local previews also load the tag, so preview visits can appear in this property.
+Dưới 1365 px web chỉ hiện lời nhắn và không tải code của trang.
+Muốn thêm một ô vào CMS: thêm vào `content/*.json`, khai báo trong `scripts/cms-config.mjs`, rồi dùng nó trong component.
