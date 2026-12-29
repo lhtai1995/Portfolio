@@ -18,7 +18,7 @@ export const config = (branch = "main") => ({
   load_config_file: false,
   backend: { name: "github", repo: REPO, branch, auth_methods: ["token"] },
   app_title: "Tai Lam Portfolio",
-  site_url: "https://lamhuutai.com",
+  site_url: "https://www.lamhuutai.com",
   media_folder: "public/uploads",
   public_folder: "/uploads",
   slug: { encoding: "ascii", clean_accents: true },
